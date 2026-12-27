@@ -100,7 +100,7 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;marg
 <h3 id="nt"></h3><div class="hs" id="nl"></div><h3 id="dt"></h3><div class="hs" id="hl"></div></div></section>
 
 <section class="alt"><div class="w"><h2>المصدر والحساب</h2>
-<p style="margin-top:12px">نصوص الدعوات وكلام البوني وأعدادها من متن «اللمعة النورانية» المنسوخ في مخطوط شرحها «كشف الأسرار الربانية» لعبد الرحمن البسطامي. أُخذ ما صدّره الشارح بـ«قال»، وتُرك ما صدّره بـ«أقول». والرسم الإملائي محدّث.</p><p style="margin-top:10px">وتوزيع الدعوات على ساعات الأسبوع من نقل النويري عن اللمعة في «نهاية الأرب» <span class="n">5/292–303</span>، وهو موافق لضابط البسطامي في ص 50.</p>
+<p style="margin-top:12px">نصوص الدعوات وكلام البوني وأعدادها من متن «اللمعة النورانية» المنسوخ في مخطوط شرحها «كشف الأسرار الربانية» لعبد الرحمن البسطامي. أُخذ ما صدّره الشارح بـ«قال»، وتُرك ما صدّره بـ«أقول». والرسم الإملائي محدّث.</p><p style="margin-top:10px">وتوزيع الدعوات على ساعات الأسبوع من جدول البسطامي في ص 51، وفيه توافق كل دعوة كوكب ساعتها. ويخالفه نقل النويري في أكثر الساعات، فلم يُعتمد. وفي الجدول للساعة الثانية عشرة من يوم الأربعاء الدعوة العاشرة، وهي لعطارد والساعة للمريخ، فأُثبتت السابعة.</p>
 <p style="margin-top:10px">يُقسم ما بين الشروق والغروب 12 ساعة، وما بين الغروب والشروق 12 ساعة، بحسب مكانك. وليلة اليوم هي التي تسبقه.</p><p style="margin-top:10px">يأخذ التطبيق موقع الهاتف تلقائيًا حيث يُسمح له بذلك. وإن لم تسمح به فاختر مدينتك من القائمة.</p>
 <p class="soft" style="margin-top:10px">هذه خواص منقولة عن البوني، وليست أحاديث نبوية، وما ذُكر فيها من شفاء لا يغني عن العلاج.</p></div></section>
 <style>dialog{width:100%;max-width:none;height:100%;border:0;margin:0;padding:0}</style>
@@ -112,7 +112,7 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;marg
 </style>
 <dialog id="al" aria-labelledby="alt"><h2 id="alt"></h2><p class="soft" id="alw"></p>
 <form id="alf"><div id="alo" style="display:grid;gap:10px"><label class="o"><input type="radio" name="am" value="h" id="amh" checked><span><b>هذه الساعة كل أسبوع</b><span class="soft sm" id="amhx"></span></span></label>
-<label class="o"><input type="radio" name="am" value="d" id="amd"><span><b>كل ساعات هذه الدعوة</b><span class="soft sm">14 مرة في الأسبوع، ليلًا ونهارًا، مدة 12 أسبوعًا</span></span></label>
+<label class="o"><input type="radio" name="am" value="d" id="amd"><span><b>كل ساعات هذه الدعوة</b><span class="soft sm" id="amdx"></span></span></label>
 <label><span class="soft sm">موعد التنبيه</span><select id="amn"><option value="0">عند دخول الساعة</option><option value="5">قبلها بخمس دقائق</option><option value="10">قبلها بعشر دقائق</option></select></label>
 <button type="submit" class="go" id="alg">فعّل عبر تقويم جوجل</button><button type="button" id="ali">أو أضفها إلى تقويم الهاتف بملف</button></div>
 <button type="button" id="alx" hidden>إلغاء هذا التنبيه</button><p id="alm" role="status"></p><button type="button" id="alc">إغلاق</button></form></dialog>
@@ -138,9 +138,12 @@ const times=(d,p)=>{const f=(a,g)=>sunAt(d,p[0],p[1],a,g),mi=6e4;return{rise:f(-
 fajr:f(-18.2,-1),sr:f(-.833,-1)-3*mi,dhuhr:f(0,0)+3*mi,asr:f(dc=>Math.atan(1/(1+Math.tan(Math.abs(p[0]-dc)*R)))/R,1)+3*mi,magh:f(-.833,1)+3*mi,isha:f(-18.2,1)}};
 // ترتيب الأفلاك: زحل المشتري المريخ الشمس الزهرة عطارد القمر
 const FIRST=[3,6,2,5,1,4,0]; // كوكب الساعة الأولى من نهار الأحد…السبت
-const ND=[9,6,9,12,3,3,6]; // رقم دعوة الساعة الأولى من ليلة الأحد…السبت (نهاية الأرب)
+// جدول «كشف الأسرار الربانية» ص 51: رقم دعوة كل ساعة، وعمود كل نهار هو عمود الليلة التي توافقه في الكواكب.
+// في المخطوط أن للساعة 12 من يوم الأربعاء الدعوة 10، وهي لعطارد، والساعة للمريخ (ص 56) فأُثبتت 7.
+const DT=[[1,2,3,4,5,6,7,8,9,10,11,12],[4,5,6,7,8,9,10,11,12,6,7,1],[7,8,9,10,11,12,6,7,1,2,3,4],[3,4,5,6,7,8,9,10,11,12,6,7],[6,7,1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12,6],[5,6,7,8,9,10,11,12,6,7,1,2]];
+const DP=[3,4,5,6,0,1,2,3,4,5,6,0]; // كوكب كل دعوة من الاثنتي عشرة
 const ruler=(w,night,h)=>night?(FIRST[(w+6)%7]+12+h)%7:(FIRST[w]+h)%7;
-const duaNo=(w,night,h)=>night?(ND[w]-1+h)%12:(w*3+h)%12;
+const duaNo=(w,night,h)=>DT[night?(w+3)%7:w][h]-1;
 // دورة اليوم: ليلته السابقة ثم نهاره
 function cycle(d,p,cal){const a=times(d-DAY,p),b=times(d,p),s0=cal?a.magh:a.set,r=cal?b.sr:b.rise,s1=cal?b.magh:b.set,w=wd(d),H=[];
 for(let i=0;i<24;i++){const n=i<12,h=i%12,A=n?s0:r,Z=n?r:s1,k=(Z-A)/12;H.push({i,night:n,h,a:A+k*h,z:A+k*(h+1),r:ruler(w,n,h),dua:duaNo(w,n,h)})}
@@ -204,10 +207,10 @@ o.push(`<path d="M${p(57,-7)}L${p(L,0)}L${p(57,7)}Z" fill="var(--${on?'lit':'dim
 return`<svg viewBox="-100 -100 200 200" aria-hidden="true">${o.join('')}<circle r="50" fill="var(--btn)"/><text class="g" y="20" text-anchor="middle" font-size="58" fill="var(--bi)">${P[h.r][1]+V}</text></svg>`}
 // الساعة المجاورة: k = ‎-1 السابقة، ‎+1 التالية
 const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14c-1.300-1.500-2-3-2-5.500V10a5 5 0 0 0-10 0v1.500C7 14 6.300 15.500 5 17Z"/><path d="M10 20a2.200 2.200 0 0 0 4 0M12 3v2"/></svg>';
-const alKeys=(c,h)=>['h-'+c.w+'-'+(+h.night)+'-'+h.h,'d-'+h.dua],alOn=(c,h)=>alKeys(c,h).map(k=>st.al?.[k]).find(a=>a&&a.until>Date.now());
+const alKeys=(c,h)=>['h2-'+c.w+'-'+(+h.night)+'-'+h.h,'d2-'+h.dua],alOn=(c,h)=>alKeys(c,h).map(k=>st.al?.[k]).find(a=>a&&a.until>Date.now());
 const near=(x,k)=>x.i+k<0?{d:x.d-DAY,i:23}:x.i+k>23?{d:x.d+DAY,i:0}:{d:x.d,i:x.i+k};
 const face=(x,p,lv)=>{const c=cyc(x.d,p),h=c.H[x.i];return`<div class="hr">${lamp(h)}<div><p>${id(x)===id(lv)?'أنت الآن في ':''}الساعة ${name(c,h)}</p><h2>ساعة ${P[h.r][0]}</h2><div class="bar"><i></i></div><p class="sm rem"></p></div></div>
-<div class="niche"><button class="bell${alOn(c,h)?' on':''}" aria-label="${alOn(c,h)?'التنبيه مفعّل، اضغط لتعديله':'نبّهني عند هذه الساعة'}">${BELL}</button><h2>دعوة الساعة</h2><p class="sm soft">الدعوة ${ORD[h.dua]} من اثنتي عشرة</p><p class="dua">«${Q[h.dua][7]}»</p></div>`};
+<div class="niche"><button class="bell${alOn(c,h)?' on':''}" aria-label="${alOn(c,h)?'التنبيه مفعّل، اضغط لتعديله':'نبّهني عند هذه الساعة'}">${BELL}</button><h2>دعوة الساعة</h2><p class="sm soft">الدعوة ${ORD[h.dua]} من اثنتي عشرة، وكوكبها ${P[DP[h.dua]][0]}</p><p class="dua">«${Q[h.dua][7]}»</p></div>`};
 const sw=$('sw'),A=[...sw.children];let touching=false,busy=false,user=false; // user: السحب بيد المستخدم لا من إعادة ترتيب الشاشة
 const fit=()=>{sw.style.height=A[1].offsetHeight+'px'},home=()=>{sw.style.scrollSnapType='none';sw.scrollLeft=-sw.clientWidth;sw.style.scrollSnapType=''};
 const off=()=>-sw.scrollLeft/(sw.clientWidth||1)-1; // ‎-1 السابقة، 0 المعروضة، +1 التالية
@@ -277,7 +280,7 @@ const findId=(o,ti)=>{if(!o||typeof o!='object')return null;if((o.summary===ti||
 const body=z=>{const o=[z?.payload];for(const b of z?.content||[])if(b.type=='text')try{o.push(JSON.parse(b.text))}catch{}return o};
 const why=e=>({server_not_connected:'تقويم جوجل غير مربوط بحسابك في Claude. اربطه من الإعدادات ثم أعد المحاولة، أو استعمل ملف تقويم الهاتف.',server_not_found:'تقويم جوجل غير مربوط بحسابك في Claude. اربطه من الإعدادات ثم أعد المحاولة، أو استعمل ملف تقويم الهاتف.',needs_reauth:'انتهى تسجيل الدخول إلى تقويم جوجل. أعد ربطه من إعدادات Claude.',approval_required:'إعدادات Claude تطلب موافقة على كل كتابة في التقويم. اسمح بها من إعدادات الربط، أو استعمل ملف تقويم الهاتف.',consent_required:'لم يُسمح للتطبيق باستعمال التقويم. أعد المحاولة واختر السماح.',cancelled:'أُلغيت العملية.'})[e?.code]||'لم يكتمل الربط بتقويم جوجل. قد يكون الموعد أُضيف فعلًا، فانظر في تقويمك قبل الإعادة، أو استعمل ملف تقويم الهاتف.';
 const day=t=>new Intl.DateTimeFormat('ar-AE-u-nu-latn-ca-gregory',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(uday(t));
-const sheet=()=>{const a=alOn(ac,ah);$('alt').textContent=(a?'تنبيه مفعّل: ':'نبّهني عند ')+'ساعة '+P[ah.r][0];$('alw').textContent=a?`${a.mode=='h'?'كل أسبوع في الساعة '+name(ac,ah):'في كل ساعات هذه الدعوة'}، حتى ${day(a.until)}.`:'يصلك التنبيه على الهاتف وفيه نص الدعوة وعددها.';$('amhx').textContent=`الساعة ${name(ac,ah)}، مدة سنة`;$('alo').hidden=!!a;$('alx').hidden=!a};
+const sheet=()=>{const a=alOn(ac,ah);$('alt').textContent=(a?'تنبيه مفعّل: ':'نبّهني عند ')+'ساعة '+P[ah.r][0];$('alw').textContent=a?`${a.mode=='h'?'كل أسبوع في الساعة '+name(ac,ah):'في كل ساعات هذه الدعوة'}، حتى ${day(a.until)}.`:'يصلك التنبيه على الهاتف وفيه نص الدعوة وعددها.';$('amhx').textContent=`الساعة ${name(ac,ah)}، مدة سنة`;$('amdx').textContent=`${2*DT.flat().filter(x=>x===ah.dua+1).length} مرة في الأسبوع، ليلًا ونهارًا، مدة 12 أسبوعًا`;$('alo').hidden=!!a;$('alx').hidden=!a};
 const openBell=()=>{$('alg').hidden=!window.claude;$('ali').textContent=window.claude?'أو أضفها إلى تقويم الهاتف بملف':'أضفها إلى تقويم الهاتف';ac=cyc(shown.d,pos());ah=ac.H[shown.i];$('amh').checked=true;msg('');sheet();$('al').showModal()};
 const busyA=b=>{for(const i of['alg','ali','alx'])$(i).disabled=b};
 $('alf').onsubmit=async e=>{e.preventDefault();const L=plan();busyA(true);msg('جارٍ الربط بتقويم جوجل. إن ظهر طلب إذن فاختر السماح.');
